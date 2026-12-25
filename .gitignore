@@ -11,3 +11,11 @@ data/
 !metrics.json
 !benchmark_rgb.json
 !benchmark_holdout.json
+.idea/
+logs/
+weights/*.ckpt
+!reports/*.json
+!reports/charts/*.png
+!weights/gesture_metrics.json
+PROJECT_DEV_ROADMAP.md
+reports/ppt_summary.md

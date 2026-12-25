@@ -1,0 +1,356 @@
+{
+  "hand_gcn_epochs": [
+    {
+      "epoch": 1,
+      "total": 80,
+      "train_loss": 0.3601,
+      "val_acc": 0.953,
+      "best_acc": 0.953
+    },
+    {
+      "epoch": 5,
+      "total": 80,
+      "train_loss": 0.3089,
+      "val_acc": 0.9544,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 10,
+      "total": 80,
+      "train_loss": 0.302,
+      "val_acc": 0.9537,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 15,
+      "total": 80,
+      "train_loss": 0.3003,
+      "val_acc": 0.9523,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 20,
+      "total": 80,
+      "train_loss": 0.2984,
+      "val_acc": 0.953,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 25,
+      "total": 80,
+      "train_loss": 0.2971,
+      "val_acc": 0.9565,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 30,
+      "total": 80,
+      "train_loss": 0.2963,
+      "val_acc": 0.9537,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 35,
+      "total": 80,
+      "train_loss": 0.2923,
+      "val_acc": 0.9495,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 40,
+      "total": 80,
+      "train_loss": 0.2894,
+      "val_acc": 0.9551,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 45,
+      "total": 80,
+      "train_loss": 0.2892,
+      "val_acc": 0.9481,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 50,
+      "total": 80,
+      "train_loss": 0.2858,
+      "val_acc": 0.953,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 55,
+      "total": 80,
+      "train_loss": 0.2861,
+      "val_acc": 0.9558,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 60,
+      "total": 80,
+      "train_loss": 0.2843,
+      "val_acc": 0.953,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 65,
+      "total": 80,
+      "train_loss": 0.2838,
+      "val_acc": 0.9537,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 70,
+      "total": 80,
+      "train_loss": 0.2843,
+      "val_acc": 0.9544,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 75,
+      "total": 80,
+      "train_loss": 0.2831,
+      "val_acc": 0.9544,
+      "best_acc": 0.96
+    },
+    {
+      "epoch": 80,
+      "total": 80,
+      "train_loss": 0.2819,
+      "val_acc": 0.9544,
+      "best_acc": 0.96
+    }
+  ],
+  "wilor_runs": {
+    "Exp-A (LoRA)": {
+      "epoch0_val_mpjpe_mm": 4.26,
+      "epochs": [
+        {
+          "epoch": 1,
+          "total": 10,
+          "loss": 0.00061,
+          "val_mpjpe_mm": 3.979,
+          "elapsed_sec": 1790.6,
+          "is_best": true
+        },
+        {
+          "epoch": 2,
+          "total": 10,
+          "loss": 0.00057,
+          "val_mpjpe_mm": 3.936,
+          "elapsed_sec": 1773.8,
+          "is_best": true
+        },
+        {
+          "epoch": 3,
+          "total": 10,
+          "loss": 0.00056,
+          "val_mpjpe_mm": 3.939,
+          "elapsed_sec": 1755.5,
+          "is_best": false
+        },
+        {
+          "epoch": 4,
+          "total": 10,
+          "loss": 0.00055,
+          "val_mpjpe_mm": 3.922,
+          "elapsed_sec": 1748.8,
+          "is_best": true
+        },
+        {
+          "epoch": 5,
+          "total": 10,
+          "loss": 0.00054,
+          "val_mpjpe_mm": 3.915,
+          "elapsed_sec": 1754.1,
+          "is_best": true
+        },
+        {
+          "epoch": 6,
+          "total": 10,
+          "loss": 0.00053,
+          "val_mpjpe_mm": 3.907,
+          "elapsed_sec": 1751.6,
+          "is_best": true
+        },
+        {
+          "epoch": 7,
+          "total": 10,
+          "loss": 0.00052,
+          "val_mpjpe_mm": 3.918,
+          "elapsed_sec": 1746.7,
+          "is_best": false
+        },
+        {
+          "epoch": 8,
+          "total": 10,
+          "loss": 0.00052,
+          "val_mpjpe_mm": 3.907,
+          "elapsed_sec": 1745.6,
+          "is_best": false
+        },
+        {
+          "epoch": 9,
+          "total": 10,
+          "loss": 0.00051,
+          "val_mpjpe_mm": 3.908,
+          "elapsed_sec": 1751.2,
+          "is_best": false
+        },
+        {
+          "epoch": 10,
+          "total": 10,
+          "loss": 0.00051,
+          "val_mpjpe_mm": 3.907,
+          "elapsed_sec": 1748.2,
+          "is_best": false
+        }
+      ]
+    },
+    "Exp-B (+域增强/骨长)": {
+      "epoch0_val_mpjpe_mm": 4.26,
+      "epochs": [
+        {
+          "epoch": 1,
+          "total": 12,
+          "loss": 0.00267,
+          "val_mpjpe_mm": 4.462,
+          "elapsed_sec": 1757.9,
+          "is_best": false
+        },
+        {
+          "epoch": 2,
+          "total": 12,
+          "loss": 0.0024,
+          "val_mpjpe_mm": 4.461,
+          "elapsed_sec": 1757.4,
+          "is_best": false
+        },
+        {
+          "epoch": 3,
+          "total": 12,
+          "loss": 0.00232,
+          "val_mpjpe_mm": 4.392,
+          "elapsed_sec": 1754.8,
+          "is_best": false
+        },
+        {
+          "epoch": 4,
+          "total": 12,
+          "loss": 0.00225,
+          "val_mpjpe_mm": 4.4,
+          "elapsed_sec": 1758.5,
+          "is_best": false
+        },
+        {
+          "epoch": 5,
+          "total": 12,
+          "loss": 0.0022,
+          "val_mpjpe_mm": 4.394,
+          "elapsed_sec": 1756.4,
+          "is_best": false
+        },
+        {
+          "epoch": 6,
+          "total": 12,
+          "loss": 0.00215,
+          "val_mpjpe_mm": 4.369,
+          "elapsed_sec": 1759.7,
+          "is_best": false
+        },
+        {
+          "epoch": 7,
+          "total": 12,
+          "loss": 0.00211,
+          "val_mpjpe_mm": 4.39,
+          "elapsed_sec": 1752.5,
+          "is_best": false
+        },
+        {
+          "epoch": 8,
+          "total": 12,
+          "loss": 0.00209,
+          "val_mpjpe_mm": 4.405,
+          "elapsed_sec": 1753.0,
+          "is_best": false
+        },
+        {
+          "epoch": 9,
+          "total": 12,
+          "loss": 0.00205,
+          "val_mpjpe_mm": 4.364,
+          "elapsed_sec": 1753.7,
+          "is_best": false
+        },
+        {
+          "epoch": 10,
+          "total": 12,
+          "loss": 0.00205,
+          "val_mpjpe_mm": 4.369,
+          "elapsed_sec": 1754.7,
+          "is_best": false
+        },
+        {
+          "epoch": 11,
+          "total": 12,
+          "loss": 0.00203,
+          "val_mpjpe_mm": 4.375,
+          "elapsed_sec": 1759.7,
+          "is_best": false
+        },
+        {
+          "epoch": 12,
+          "total": 12,
+          "loss": 0.00203,
+          "val_mpjpe_mm": 4.372,
+          "elapsed_sec": 1759.1,
+          "is_best": false
+        }
+      ]
+    },
+    "Exp-C (+5视角蒸馏)": {
+      "epoch0_val_mpjpe_mm": 4.26,
+      "epochs": [
+        {
+          "epoch": 1,
+          "total": 15,
+          "loss": 0.00335,
+          "val_mpjpe_mm": 4.431,
+          "elapsed_sec": 2703.6,
+          "is_best": false
+        },
+        {
+          "epoch": 2,
+          "total": 15,
+          "loss": 0.00295,
+          "val_mpjpe_mm": 4.399,
+          "elapsed_sec": 2696.6,
+          "is_best": false
+        },
+        {
+          "epoch": 3,
+          "total": 15,
+          "loss": 0.00283,
+          "val_mpjpe_mm": 4.484,
+          "elapsed_sec": 2698.4,
+          "is_best": false
+        },
+        {
+          "epoch": 4,
+          "total": 15,
+          "loss": 0.00272,
+          "val_mpjpe_mm": 4.491,
+          "elapsed_sec": 2691.4,
+          "is_best": false
+        },
+        {
+          "epoch": 5,
+          "total": 15,
+          "loss": 0.00264,
+          "val_mpjpe_mm": 4.486,
+          "elapsed_sec": 2693.1,
+          "is_best": false
+        }
+      ]
+    }
+  }
+}

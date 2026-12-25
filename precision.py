@@ -13,8 +13,9 @@ from wilor_mini.models.vit import vit
 from wilor_mini.models.refinement_net import RefineNet
 
 class Pose:
-    def __init__(self):
-        state = torch.load(str(WEIGHTS/'wilor_final.ckpt'), weights_only=True,
+    def __init__(self, ckpt_path=None):
+        ckpt = Path(ckpt_path) if ckpt_path is not None else WEIGHTS/'wilor_final.ckpt'
+        state = torch.load(str(ckpt), weights_only=True,
                            map_location='cpu', mmap=True)['state_dict']
         def group(name):
             return {k[len(name)+1:]:v for k,v in state.items() if k.startswith(name+'.')}
@@ -47,7 +48,7 @@ class Pose:
         _,j=self.decode(final)
         return (j-j[:,:1]).cpu().numpy()
 
-    def predict(self,image,views=5):
+    def predict_with_residual(self,image,views=5):
         h,w=image.shape[:2]
         crops=[]
         rotations=[]
@@ -58,9 +59,16 @@ class Pose:
             rotations.append(affine[:,:2]*max(w,h)/256)
         points=self.forward(crops)
         points[:,:,:2]=points[:,:,:2]@np.array(rotations)
+        if views<=1:
+            return points[0],0.0
         # Robust consensus across orientations, downweight inconsistent full poses.
         residual=np.linalg.norm(points-np.median(points,axis=0),axis=-1).mean(1)
-        return np.average(points,axis=0,weights=1/np.maximum(residual,.005))
+        fused=np.average(points,axis=0,weights=1/np.maximum(residual,.005))
+        return fused,float(np.median(residual))
+
+    def predict(self,image,views=5):
+        fused,_=self.predict_with_residual(image,views=views)
+        return fused
 
 def calibrate(p,scale):
     """FreiHAND provides middle-finger MCP to PIP length as an input, in metres."""

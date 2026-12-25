@@ -1,0 +1,13 @@
+{
+  "ckpt": "data/wilor/wilor_final.ckpt",
+  "views": 1,
+  "count": 3960,
+  "wrist_relative_mpjpe_mm": 10.8988,
+  "pa_mpjpe_mm": 5.5187,
+  "p95_mm": 19.1378,
+  "p99_mm": 27.3158,
+  "pck_20mm": 0.9059,
+  "frame_3_mm": 14.546,
+  "elapsed_sec": 104.19,
+  "fps": 38.01
+}

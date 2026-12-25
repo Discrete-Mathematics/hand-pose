@@ -1,0 +1,59 @@
+{
+  "classes": [
+    "OK",
+    "Rock",
+    "Paper",
+    "Scissors"
+  ],
+  "train_samples": 10218,
+  "val_samples": 1426,
+  "test_samples": 1328,
+  "first_loss": 0.3601,
+  "last_loss": 0.2819,
+  "best_val_acc": 0.96,
+  "test_acc": 0.9292,
+  "per_class_acc": {
+    "OK": 0.9688,
+    "Rock": 0.9344,
+    "Paper": 0.9235,
+    "Scissors": 0.8861
+  },
+  "per_source_acc": {
+    "mediapipe": {
+      "test_samples": 664,
+      "test_acc": 0.9277
+    },
+    "wilor_5v": {
+      "test_samples": 664,
+      "test_acc": 0.9307
+    }
+  },
+  "confusion_matrix": [
+    [
+      341,
+      4,
+      7,
+      0
+    ],
+    [
+      20,
+      299,
+      1,
+      0
+    ],
+    [
+      17,
+      6,
+      314,
+      3
+    ],
+    [
+      23,
+      8,
+      5,
+      280
+    ]
+  ],
+  "onnx_exported": true,
+  "numpy_max_diff": 2.384185791015625e-07
+}

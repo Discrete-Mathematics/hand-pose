@@ -37,14 +37,21 @@ def detector(video=False):
         num_hands=1,min_hand_detection_confidence=.4,min_hand_presence_confidence=.4)
     return v.HandLandmarker.create_from_options(opts)
 
-def infer(model,frame,ms=None):
+def infer_with_handedness(model,frame,ms=None):
     img=mp.Image(image_format=mp.ImageFormat.SRGB,data=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB))
     res=model.detect(img) if ms is None else model.detect_for_video(img,ms)
     if not res.hand_landmarks:
-        return None,None
+        return None,None,None
     def xyz(row):
         return np.array([[t.x,t.y,t.z] for t in row])
-    return xyz(res.hand_landmarks[0]),xyz(res.hand_world_landmarks[0])
+    handed='Right'
+    if getattr(res,'handedness',None) and res.handedness[0]:
+        handed=res.handedness[0][0].category_name or 'Right'
+    return xyz(res.hand_landmarks[0]),xyz(res.hand_world_landmarks[0]),handed
+
+def infer(model,frame,ms=None):
+    uv,p,_=infer_with_handedness(model,frame,ms)
+    return uv,p
 
 def bones(im,xy):
     for ids,c in zip(FINGERS,COLORS):
@@ -55,7 +62,7 @@ def bones(im,xy):
 def label(im,msg,x,y,scale=.6,color=(230,240,244)):
     cv2.putText(im,msg,(x,y),cv2.FONT_HERSHEY_DUPLEX,scale,color,1,cv2.LINE_AA)
 
-def view(frame,uv,p,name,yaw,fps):
+def view(frame,uv,p,name,yaw,fps,smooth=True,front=False,auto=True):
     im=np.full((640,1200,3),(37,27,18),np.uint8)
     h,w=frame.shape[:2]
     k=min(720/w,480/h)
@@ -67,8 +74,11 @@ def view(frame,uv,p,name,yaw,fps):
     label(im,f'{fps:.1f} FPS',625,48)
     if p is not None:
         bones(im[y:y+b,x:x+a],np.rint(uv[:,:2]*[a,b]).astype(np.int32))
-        c,s=np.cos(yaw),np.sin(yaw)
-        R=np.array([[c,0,s],[.32*s,.947,-.32*c],[-.947*s,.32,.947*c]])
+        if front:
+            R=np.eye(3)
+        else:
+            c,s=np.cos(yaw),np.sin(yaw)
+            R=np.array([[c,0,s],[.32*s,.947,-.32*c],[-.947*s,.32,.947*c]])
         v=(p-p.mean(axis=0))@R.T
         scale=173/max(.08,np.abs(v[:,:2]).max())
         bones(im,np.rint(v[:,:2]*scale+[976,300]).astype(np.int32))
@@ -77,21 +87,40 @@ def view(frame,uv,p,name,yaw,fps):
             cv2.arrowedLine(im,(815,475),to,col,2)
             label(im,t,*to,.42,col)
     label(im,name,810,555,1.08,(138,232,182))
-    label(im,'A / D   rotate      R   auto orbit      Q / Esc   quit',24,615,.57)
+    o_tag='ON' if auto else 'OFF'
+    f_tag='ON' if front else 'OFF'
+    s_tag='ON' if smooth else 'OFF'
+    label(im,f'A/D rotate  Space/R orbit:{o_tag}  F front:{f_tag}  S smooth:{s_tag}  Q quit',24,615,.51)
     return im
 
-def run(src,gpu=False,bone_mm=None):
+def _load_gesture_classifier():
+    wdir=ROOT/'weights'
+    if (wdir/'gesture_gcn.onnx').exists() or (wdir/'gesture_gcn_numpy.npz').exists():
+        try:
+            from models.hand_gcn import GestureClassifier
+            clf=GestureClassifier(wdir)
+            print(f'已加载 Hand-GCN 手势模型（后端: {clf.backend}）')
+            return clf
+        except Exception as exc:
+            print(f'[提示] Hand-GCN 加载失败，回退至几何规则: {exc}')
+    return None
+
+def run(src,gpu=False,bone_mm=None,views=5,ckpt=None,smooth=True,front=False):
+    from filters import OneEuroFilter
     if gpu:
         from precision import Pose,calibrate
-        estimator=Pose()
+        estimator=Pose(ckpt_path=ckpt)
+    clf=_load_gesture_classifier()
     cam=src.isdigit()
     cap=cv2.VideoCapture(int(src) if cam else src)
     if not cap.isOpened():
         raise RuntimeError("无法打开视频源，请检查摄像头权限、占用或设备编号")
     names=deque(maxlen=5)
     last=-1
-    yaw=.58
-    auto=True
+    yaw=0.0 if front else .58
+    auto=not front
+    f2d=OneEuroFilter(min_cutoff=1.5,beta=0.08)
+    f3d=OneEuroFilter(min_cutoff=1.2,beta=0.05)
     start=prev=time.monotonic()
     fps=0
     try:
@@ -105,33 +134,67 @@ def run(src,gpu=False,bone_mm=None):
                 now=time.monotonic()
                 dt=max(.001,now-prev)
                 last=max(last+1,int((now-start)*1000))
-                uv,p=infer(model,frame,last)
+                uv,p,handed=infer_with_handedness(model,frame,last)
                 if p is None:
                     names.clear()
+                    f2d.reset()
+                    f3d.reset()
                 else:
-                    names.append(gesture(p))
+                    need_flip=(handed=='Left')
                     if gpu:
-                        # Expect a physical right hand. Undo webcam mirroring for WiLoR.
                         xy=uv[:,:2]*[frame.shape[1],frame.shape[0]]
                         center=(xy.min(0)+xy.max(0))/2
                         k=256/max(32,1.55*np.ptp(xy,axis=0).max())
                         mat=np.column_stack((np.eye(2)*k,128-center*k))
                         crop=cv2.warpAffine(frame,mat,(256,256))
-                        p=estimator.predict(cv2.flip(crop,1) if cam else crop)
+                        # WiLoR 默认建模右手：无论是否镜像，只要画面里看起来是左手就先水平翻成右手
+                        p_canon=estimator.predict(cv2.flip(crop,1) if need_flip else crop,views=views)
                         if bone_mm is not None:
-                            p=calibrate(p,bone_mm/1000)
-                        if cam:p[:,0]*=-1
+                            p_canon=calibrate(p_canon,bone_mm/1000)
+                        if clf is not None:
+                            gname,_=clf.predict(p_canon)
+                        else:
+                            gname=gesture(p)
+                        p=p_canon.copy()
+                        if need_flip:
+                            p[:,0]*=-1
+                        names.append(gname)
+                    else:
+                        if clf is not None:
+                            p_canon=p.copy()
+                            if need_flip:
+                                p_canon[:,0]*=-1
+                            gname,_=clf.predict(p_canon)
+                        else:
+                            gname=gesture(p)
+                        names.append(gname)
+                    if smooth:
+                        uv=f2d(uv,now)
+                        p=f3d(p,now)
                 name=Counter(reversed(names)).most_common(1)[0][0] if names else 'No hand'
                 if auto:yaw+=.55*min(dt,.1)
                 fps=.88*fps+.12/dt
                 prev=now
-                cv2.imshow('Hand Pose',view(frame,uv,p,name,yaw,fps))
+                cv2.imshow('Hand Pose',view(frame,uv,p,name,yaw,fps,smooth,front,auto))
                 key=cv2.waitKey(1)&255
-                if key in (27,ord('q')) or cv2.getWindowProperty('Hand Pose',cv2.WND_PROP_VISIBLE)<1:break
-                if key in (97,100):
+                ch=chr(key).lower() if 0<=key<128 else ''
+                if key==27 or ch=='q' or cv2.getWindowProperty('Hand Pose',cv2.WND_PROP_VISIBLE)<1:break
+                if ch in ('a','d'):
                     auto=False
-                    yaw+=.18 if key==100 else -.18
-                if key==114:auto=not auto
+                    front=False
+                    yaw+=.18 if ch=='d' else -.18
+                if key==32 or ch=='r':
+                    auto=not auto
+                    if auto:front=False
+                if ch=='f':
+                    front=not front
+                    if front:
+                        auto=False
+                        yaw=0.0
+                if ch=='s':
+                    smooth=not smooth
+                    f2d.reset()
+                    f3d.reset()
     finally:
         cap.release()
         cv2.destroyAllWindows()
@@ -141,7 +204,11 @@ if __name__=='__main__':
     arg.add_argument('--source',default='0')
     arg.add_argument('--gpu',action='store_true')
     arg.add_argument('--bone-mm',type=float)
+    arg.add_argument('--views',type=int,default=5)
+    arg.add_argument('--ckpt',type=str,default=None)
+    arg.add_argument('--no-smooth',action='store_true')
+    arg.add_argument('--front',action='store_true')
     args=arg.parse_args()
     if args.bone_mm is not None and (not args.gpu or not 0<args.bone_mm<100):
         arg.error('Use --gpu and a measured middle MCP to PIP length in mm')
-    run(args.source,args.gpu,args.bone_mm)
+    run(args.source,args.gpu,args.bone_mm,views=args.views,ckpt=args.ckpt,smooth=not args.no_smooth,front=args.front)
