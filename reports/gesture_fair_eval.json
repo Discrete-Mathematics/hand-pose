@@ -1,0 +1,747 @@
+{
+  "model_version": "v3",
+  "backend_loaded": "numpy",
+  "classes": [
+    "OK",
+    "Rock",
+    "Paper",
+    "Scissors",
+    "Other"
+  ],
+  "min_conf": 0.55,
+  "dataset": "HaGRID 5-class v3 (official bbox IoU cleaned + user_id split, test set)",
+  "total_test": 990,
+  "total_target": 729,
+  "total_other": 261,
+  "total_per_class": {
+    "OK": 191,
+    "Rock": 174,
+    "Paper": 189,
+    "Scissors": 175,
+    "Other": 261
+  },
+  "backends": {
+    "mediapipe": {
+      "detected_total": 879,
+      "missing_total": 111,
+      "detected_target": 663,
+      "missing_target": 66,
+      "detected_other": 216,
+      "missing_other": 45,
+      "handedness_counts": {
+        "Left": 432,
+        "Right": 447
+      },
+      "target_4cls": {
+        "rule": {
+          "detected": 663,
+          "detected_only_acc": 0.8763,
+          "end_to_end_acc": 0.797,
+          "correct_count": 581,
+          "other_false_reject_count": 41,
+          "per_class_detected_acc": {
+            "OK": 0.5829,
+            "Rock": 0.9748,
+            "Paper": 0.9942,
+            "Scissors": 0.9747
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.534,
+            "Rock": 0.8908,
+            "Paper": 0.8995,
+            "Scissors": 0.88
+          }
+        },
+        "gcn_v3_argmax": {
+          "detected": 663,
+          "detected_only_acc": 0.9774,
+          "end_to_end_acc": 0.8889,
+          "correct_count": 648,
+          "other_false_reject_count": 11,
+          "per_class_detected_acc": {
+            "OK": 0.9829,
+            "Rock": 0.9686,
+            "Paper": 0.9883,
+            "Scissors": 0.9684
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.9005,
+            "Rock": 0.8851,
+            "Paper": 0.8942,
+            "Scissors": 0.8743
+          }
+        },
+        "gcn_v3_deploy": {
+          "detected": 663,
+          "detected_only_acc": 0.9744,
+          "end_to_end_acc": 0.8861,
+          "correct_count": 646,
+          "other_false_reject_count": 13,
+          "per_class_detected_acc": {
+            "OK": 0.9714,
+            "Rock": 0.9686,
+            "Paper": 0.9883,
+            "Scissors": 0.9684
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.8901,
+            "Rock": 0.8851,
+            "Paper": 0.8942,
+            "Scissors": 0.8743
+          }
+        }
+      },
+      "real_other_ood": {
+        "rule": {
+          "detected": 216,
+          "rejected_count": 100,
+          "rejection_rate": 0.463,
+          "per_orig_label": {
+            "call": {
+              "count": 14,
+              "rejected": 14,
+              "rejection_rate": 1.0
+            },
+            "dislike": {
+              "count": 19,
+              "rejected": 1,
+              "rejection_rate": 0.0526
+            },
+            "four": {
+              "count": 22,
+              "rejected": 1,
+              "rejection_rate": 0.0455
+            },
+            "like": {
+              "count": 19,
+              "rejected": 1,
+              "rejection_rate": 0.0526
+            },
+            "mute": {
+              "count": 22,
+              "rejected": 19,
+              "rejection_rate": 0.8636
+            },
+            "no_gesture": {
+              "count": 45,
+              "rejected": 19,
+              "rejection_rate": 0.4222
+            },
+            "one": {
+              "count": 23,
+              "rejected": 22,
+              "rejection_rate": 0.9565
+            },
+            "rock": {
+              "count": 12,
+              "rejected": 12,
+              "rejection_rate": 1.0
+            },
+            "three": {
+              "count": 18,
+              "rejected": 11,
+              "rejection_rate": 0.6111
+            },
+            "three2": {
+              "count": 22,
+              "rejected": 0,
+              "rejection_rate": 0.0
+            }
+          }
+        },
+        "gcn_v3_deploy": {
+          "detected": 216,
+          "rejected_count": 207,
+          "rejection_rate": 0.9583,
+          "per_orig_label": {
+            "call": {
+              "count": 14,
+              "rejected": 14,
+              "rejection_rate": 1.0
+            },
+            "dislike": {
+              "count": 19,
+              "rejected": 17,
+              "rejection_rate": 0.8947
+            },
+            "four": {
+              "count": 22,
+              "rejected": 21,
+              "rejection_rate": 0.9545
+            },
+            "like": {
+              "count": 19,
+              "rejected": 19,
+              "rejection_rate": 1.0
+            },
+            "mute": {
+              "count": 22,
+              "rejected": 20,
+              "rejection_rate": 0.9091
+            },
+            "no_gesture": {
+              "count": 45,
+              "rejected": 43,
+              "rejection_rate": 0.9556
+            },
+            "one": {
+              "count": 23,
+              "rejected": 22,
+              "rejection_rate": 0.9565
+            },
+            "rock": {
+              "count": 12,
+              "rejected": 12,
+              "rejection_rate": 1.0
+            },
+            "three": {
+              "count": 18,
+              "rejected": 17,
+              "rejection_rate": 0.9444
+            },
+            "three2": {
+              "count": 22,
+              "rejected": 22,
+              "rejection_rate": 1.0
+            }
+          }
+        }
+      },
+      "overall_5cls": {
+        "rule": {
+          "acc": 0.7747,
+          "confusion_matrix": [
+            [
+              102,
+              1,
+              38,
+              0,
+              34
+            ],
+            [
+              0,
+              155,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              170,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              154,
+              2
+            ],
+            [
+              2,
+              51,
+              37,
+              26,
+              100
+            ]
+          ]
+        },
+        "gcn_v3_argmax": {
+          "acc": 0.9704,
+          "confusion_matrix": [
+            [
+              172,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              154,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              169,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1,
+              153,
+              3
+            ],
+            [
+              1,
+              5,
+              1,
+              4,
+              205
+            ]
+          ]
+        },
+        "gcn_v3_deploy": {
+          "acc": 0.9704,
+          "confusion_matrix": [
+            [
+              170,
+              1,
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              154,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              169,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1,
+              153,
+              3
+            ],
+            [
+              0,
+              5,
+              1,
+              3,
+              207
+            ]
+          ]
+        }
+      },
+      "error_diagnosis": {
+        "deploy_5cls_errors": 26,
+        "deploy_5cls_fp_into_ok": 0,
+        "deploy_5cls_fp_into_ok_share": 0.0,
+        "argmax_5cls_errors": 26,
+        "argmax_5cls_fp_into_ok": 1,
+        "argmax_5cls_fp_into_ok_share": 0.0385,
+        "argmax_target4_errors": 15,
+        "argmax_target4_fp_into_ok": 0,
+        "argmax_target4_fp_into_ok_share": 0.0
+      }
+    },
+    "wilor_exp_a_1v": {
+      "detected_total": 879,
+      "missing_total": 111,
+      "detected_target": 663,
+      "missing_target": 66,
+      "detected_other": 216,
+      "missing_other": 45,
+      "handedness_counts": {
+        "Left": 432,
+        "Right": 447
+      },
+      "target_4cls": {
+        "rule": {
+          "detected": 663,
+          "detected_only_acc": 0.9894,
+          "end_to_end_acc": 0.8999,
+          "correct_count": 656,
+          "other_false_reject_count": 3,
+          "per_class_detected_acc": {
+            "OK": 0.9714,
+            "Rock": 1.0,
+            "Paper": 1.0,
+            "Scissors": 0.9873
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.8901,
+            "Rock": 0.9138,
+            "Paper": 0.9048,
+            "Scissors": 0.8914
+          }
+        },
+        "gcn_v3_argmax": {
+          "detected": 663,
+          "detected_only_acc": 0.991,
+          "end_to_end_acc": 0.9012,
+          "correct_count": 657,
+          "other_false_reject_count": 5,
+          "per_class_detected_acc": {
+            "OK": 0.9886,
+            "Rock": 1.0,
+            "Paper": 0.9883,
+            "Scissors": 0.9873
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.9058,
+            "Rock": 0.9138,
+            "Paper": 0.8942,
+            "Scissors": 0.8914
+          }
+        },
+        "gcn_v3_deploy": {
+          "detected": 663,
+          "detected_only_acc": 0.9894,
+          "end_to_end_acc": 0.8999,
+          "correct_count": 656,
+          "other_false_reject_count": 6,
+          "per_class_detected_acc": {
+            "OK": 0.9886,
+            "Rock": 0.9937,
+            "Paper": 0.9883,
+            "Scissors": 0.9873
+          },
+          "per_class_e2e_acc": {
+            "OK": 0.9058,
+            "Rock": 0.908,
+            "Paper": 0.8942,
+            "Scissors": 0.8914
+          }
+        }
+      },
+      "real_other_ood": {
+        "rule": {
+          "detected": 216,
+          "rejected_count": 100,
+          "rejection_rate": 0.463,
+          "per_orig_label": {
+            "call": {
+              "count": 14,
+              "rejected": 14,
+              "rejection_rate": 1.0
+            },
+            "dislike": {
+              "count": 19,
+              "rejected": 1,
+              "rejection_rate": 0.0526
+            },
+            "four": {
+              "count": 22,
+              "rejected": 0,
+              "rejection_rate": 0.0
+            },
+            "like": {
+              "count": 19,
+              "rejected": 0,
+              "rejection_rate": 0.0
+            },
+            "mute": {
+              "count": 22,
+              "rejected": 21,
+              "rejection_rate": 0.9545
+            },
+            "no_gesture": {
+              "count": 45,
+              "rejected": 11,
+              "rejection_rate": 0.2444
+            },
+            "one": {
+              "count": 23,
+              "rejected": 23,
+              "rejection_rate": 1.0
+            },
+            "rock": {
+              "count": 12,
+              "rejected": 12,
+              "rejection_rate": 1.0
+            },
+            "three": {
+              "count": 18,
+              "rejected": 18,
+              "rejection_rate": 1.0
+            },
+            "three2": {
+              "count": 22,
+              "rejected": 0,
+              "rejection_rate": 0.0
+            }
+          }
+        },
+        "gcn_v3_deploy": {
+          "detected": 216,
+          "rejected_count": 212,
+          "rejection_rate": 0.9815,
+          "per_orig_label": {
+            "call": {
+              "count": 14,
+              "rejected": 14,
+              "rejection_rate": 1.0
+            },
+            "dislike": {
+              "count": 19,
+              "rejected": 18,
+              "rejection_rate": 0.9474
+            },
+            "four": {
+              "count": 22,
+              "rejected": 22,
+              "rejection_rate": 1.0
+            },
+            "like": {
+              "count": 19,
+              "rejected": 19,
+              "rejection_rate": 1.0
+            },
+            "mute": {
+              "count": 22,
+              "rejected": 21,
+              "rejection_rate": 0.9545
+            },
+            "no_gesture": {
+              "count": 45,
+              "rejected": 43,
+              "rejection_rate": 0.9556
+            },
+            "one": {
+              "count": 23,
+              "rejected": 23,
+              "rejection_rate": 1.0
+            },
+            "rock": {
+              "count": 12,
+              "rejected": 12,
+              "rejection_rate": 1.0
+            },
+            "three": {
+              "count": 18,
+              "rejected": 18,
+              "rejection_rate": 1.0
+            },
+            "three2": {
+              "count": 22,
+              "rejected": 22,
+              "rejection_rate": 1.0
+            }
+          }
+        }
+      },
+      "overall_5cls": {
+        "rule": {
+          "acc": 0.8601,
+          "confusion_matrix": [
+            [
+              170,
+              0,
+              3,
+              0,
+              2
+            ],
+            [
+              0,
+              159,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              171,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              156,
+              1
+            ],
+            [
+              2,
+              48,
+              42,
+              24,
+              100
+            ]
+          ]
+        },
+        "gcn_v3_argmax": {
+          "acc": 0.9863,
+          "confusion_matrix": [
+            [
+              173,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              159,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              169,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              156,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1,
+              210
+            ]
+          ]
+        },
+        "gcn_v3_deploy": {
+          "acc": 0.9875,
+          "confusion_matrix": [
+            [
+              173,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              158,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              169,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              156,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              1,
+              212
+            ]
+          ]
+        }
+      },
+      "error_diagnosis": {
+        "deploy_5cls_errors": 11,
+        "deploy_5cls_fp_into_ok": 0,
+        "deploy_5cls_fp_into_ok_share": 0.0,
+        "argmax_5cls_errors": 12,
+        "argmax_5cls_fp_into_ok": 1,
+        "argmax_5cls_fp_into_ok_share": 0.0833,
+        "argmax_target4_errors": 6,
+        "argmax_target4_fp_into_ok": 0,
+        "argmax_target4_fp_into_ok_share": 0.0
+      }
+    }
+  },
+  "so3_rotation_test": {
+    "mediapipe": {
+      "base_deploy_5cls_acc": 0.9704,
+      "per_angle_5cls_acc": {
+        "0°": 0.9704,
+        "+45°Z": 0.9704,
+        "+90°Z": 0.9704,
+        "+45°X": 0.9704,
+        "+45°Y": 0.9704,
+        "180°Y": 0.9704
+      },
+      "max_logit_diff_200_samples": 2.53e-06
+    },
+    "wilor_exp_a_1v": {
+      "base_deploy_5cls_acc": 0.9875,
+      "per_angle_5cls_acc": {
+        "0°": 0.9875,
+        "+45°Z": 0.9875,
+        "+90°Z": 0.9875,
+        "+45°X": 0.9875,
+        "+45°Y": 0.9875,
+        "180°Y": 0.9875
+      },
+      "max_logit_diff_200_samples": 1.01e-06
+    }
+  },
+  "legacy_v2_test_set_reference": {
+    "mediapipe_legacy_v2_set": {
+      "detected": 664,
+      "v3_deploy_acc": 0.8976,
+      "rule_acc": 0.8178,
+      "v3_other_false_reject": 63
+    },
+    "wilor_5v_legacy_v2_set": {
+      "detected": 664,
+      "v3_deploy_acc": 0.9081,
+      "rule_acc": 0.9217,
+      "v3_other_false_reject": 58
+    }
+  },
+  "ood_rejection_synthetic": [
+    {
+      "pose": "Pointing",
+      "gcn_pred": "Other",
+      "gcn_conf": 0.9565,
+      "gcn_rejected": true,
+      "rule_pred": "Other",
+      "rule_rejected": true
+    },
+    {
+      "pose": "Three",
+      "gcn_pred": "Other",
+      "gcn_conf": 0.9718,
+      "gcn_rejected": true,
+      "rule_pred": "Other",
+      "rule_rejected": true
+    },
+    {
+      "pose": "ThumbsUp",
+      "gcn_pred": "Other",
+      "gcn_conf": 0.9321,
+      "gcn_rejected": true,
+      "rule_pred": "Rock",
+      "rule_rejected": false
+    },
+    {
+      "pose": "PinkyOnly",
+      "gcn_pred": "Other",
+      "gcn_conf": 0.9353,
+      "gcn_rejected": true,
+      "rule_pred": "Other",
+      "rule_rejected": true
+    },
+    {
+      "pose": "RockOn",
+      "gcn_pred": "Other",
+      "gcn_conf": 0.9731,
+      "gcn_rejected": true,
+      "rule_pred": "Other",
+      "rule_rejected": true
+    }
+  ]
+}

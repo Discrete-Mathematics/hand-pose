@@ -1,0 +1,15 @@
+# GPU 完整模式与训练/评测统一依赖（建议在独立 Python 3.11–3.12 环境中安装）
+# 第一步：先按本机 CUDA 版本安装 PyTorch 与匹配的 torchvision，例如：
+#   python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# 第二步：安装本文件全部依赖：
+#   python -m pip install -r requirements-gpu.txt
+
+-r requirements.txt
+timm==1.0.32
+smplx==0.1.28
+matplotlib>=3.9
+
+# 可选（ONNX 导出/加速与 pytest 运行器）：
+# onnx
+# onnxruntime
+# pytest

@@ -4,7 +4,7 @@
 - `Exp-A` 只修改了 ViT 主干中 64 层 `rank=16` 的 LoRA 矩阵与 `RefineNet` 细化头，
   其余 6.3 亿参数完全未动。
 - `extract`：将 `backbone.*` 二维权重的增量 ΔW 做截断 SVD（rank=16）保存为 FP16 低秩因子 `(L, R)`，
-  将 `refine_net.*` 改动张量保存为 FP16，整体补丁仅约 20–30 MB（可直接提交至 GitHub）。
+  将 `refine_net.*` 改动张量保留原始 FP32 精度（避免 FP16 量化引入 ~3.8e-3 误差），整体补丁约 39.28 MB（可直接提交至 GitHub）。
 - `apply`：将补丁叠加回开源原版 `data/wilor/wilor_final.ckpt`，数秒即可还原完整 `wilor_exp_a.ckpt`。
 
 用法：

@@ -7,13 +7,14 @@
 import numpy as np
 
 
-def _smoothing_factor(dt: float, cutoff: float) -> float:
-    """将截止频率 (Hz) 换算为指数平滑系数 alpha ∈ (0, 1]。"""
+def _smoothing_factor(dt: float, cutoff: float | np.ndarray) -> float | np.ndarray:
+    """将截止频率 (Hz) 换算为指数平滑系数 alpha ∈ (0, 1]，支持标量或逐关节数组。"""
     r = 2.0 * np.pi * cutoff * dt
-    return float(r / (r + 1.0))
+    alpha = r / (r + 1.0)
+    return float(alpha) if np.ndim(cutoff) == 0 else alpha
 
 
-def _exponential_smooth(alpha: float, x: np.ndarray, x_prev: np.ndarray) -> np.ndarray:
+def _exponential_smooth(alpha: float | np.ndarray, x: np.ndarray, x_prev: np.ndarray) -> np.ndarray:
     """一阶指数滑动平均：y = alpha * 当前值 + (1 - alpha) * 上一帧结果。"""
     return alpha * x + (1.0 - alpha) * x_prev
 
@@ -56,12 +57,15 @@ class OneEuroFilter:
         a_d = _smoothing_factor(dt, self.d_cutoff)
         dx_hat = _exponential_smooth(a_d, dx, self._dx_prev)
 
-        # 2. 根据平滑后的整体运动速度动态调整截止频率
-        #    使用各关节速度的均方根作为整体快慢度量，避免个别噪点引起全局跳变
-        speed = float(np.sqrt(np.mean(dx_hat ** 2)))
+        # 2. 根据平滑后的逐关节运动速度动态调整截止频率
+        #    避免 19 个静止关节拉低单个活动指尖的自适应截止频率
+        if x.ndim >= 2:
+            speed = np.linalg.norm(dx_hat, axis=-1, keepdims=True)
+        else:
+            speed = np.abs(dx_hat)
         cutoff = self.min_cutoff + self.beta * speed
 
-        # 3. 用动态截止频率对坐标做最终平滑
+        # 3. 用逐关节动态截止频率对坐标做最终平滑
         a = _smoothing_factor(dt, cutoff)
         x_hat = _exponential_smooth(a, x, self._x_prev)
 

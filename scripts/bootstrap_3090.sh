@@ -5,7 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 PROJECT_DIR="$(pwd)"
-CONDA_DIR="/root/data1/miniconda3"
+CONDA_DIR="${CONDA_DIR:-/root/data1/miniconda3}"
 PY="$CONDA_DIR/bin/python"
 
 echo "=== [1/4] 检查/安装 Miniconda 到持久化盘 $CONDA_DIR ==="

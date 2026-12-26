@@ -29,13 +29,28 @@ def gesture(p):
         return "Rock"
     return "Other"
 
-def detector(video=False):
+def detector(video=False,num_hands=1):
     v=mp.tasks.vision
     opts=v.HandLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_buffer=(ROOT/'hand_landmarker.task').read_bytes()),
         running_mode=v.RunningMode.VIDEO if video else v.RunningMode.IMAGE,
-        num_hands=1,min_hand_detection_confidence=.4,min_hand_presence_confidence=.4)
+        num_hands=int(num_hands),min_hand_detection_confidence=.4,min_hand_presence_confidence=.4)
     return v.HandLandmarker.create_from_options(opts)
+
+def select_primary_hand_index(uv_list):
+    if len(uv_list)<=1:
+        return 0
+    best_idx,best_score=0,-1.0
+    for idx,uv in enumerate(uv_list):
+        span=np.ptp(uv[:,:2],axis=0)
+        area=float(max(span[0]*span[1],1e-6))
+        center=uv[:,:2].mean(axis=0)
+        dist=float(np.linalg.norm(center-0.5))
+        score=area*max(0.25,1.0-0.35*dist)
+        if score>best_score:
+            best_score=score
+            best_idx=idx
+    return best_idx
 
 def infer_with_handedness(model,frame,ms=None):
     img=mp.Image(image_format=mp.ImageFormat.SRGB,data=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB))
@@ -44,10 +59,12 @@ def infer_with_handedness(model,frame,ms=None):
         return None,None,None
     def xyz(row):
         return np.array([[t.x,t.y,t.z] for t in row])
+    uvs=[xyz(row) for row in res.hand_landmarks]
+    pick=select_primary_hand_index(uvs)
     handed='Right'
-    if getattr(res,'handedness',None) and res.handedness[0]:
-        handed=res.handedness[0][0].category_name or 'Right'
-    return xyz(res.hand_landmarks[0]),xyz(res.hand_world_landmarks[0]),handed
+    if getattr(res,'handedness',None) and pick<len(res.handedness) and res.handedness[pick]:
+        handed=res.handedness[pick][0].category_name or 'Right'
+    return uvs[pick],xyz(res.hand_world_landmarks[pick]),handed
 
 def infer(model,frame,ms=None):
     uv,p,_=infer_with_handedness(model,frame,ms)
@@ -119,12 +136,19 @@ def run(src,gpu=False,bone_mm=None,views=5,ckpt=None,smooth=True,front=False):
     last=-1
     yaw=0.0 if front else .58
     auto=not front
-    f2d=OneEuroFilter(min_cutoff=1.5,beta=0.08)
-    f3d=OneEuroFilter(min_cutoff=1.2,beta=0.05)
+    # 单位匹配的逐关节 OneEuroFilter：2D 为归一化 UV 坐标 [0,1]，3D 为米制坐标
+    f2d=OneEuroFilter(min_cutoff=1.5,beta=2.0)
+    f3d=OneEuroFilter(min_cutoff=1.0,beta=10.0)
+    active_handed=None
+    pending_handed=None
+    pending_count=0
+    ema_probs=None
+    stable_name='No hand'
+    exit_conf=0.42
     start=prev=time.monotonic()
     fps=0
     try:
-        with detector(True) as model:
+        with detector(True,num_hands=2) as model:
             while True:
                 ok,frame=cap.read()
                 if not ok:
@@ -139,8 +163,37 @@ def run(src,gpu=False,bone_mm=None,views=5,ckpt=None,smooth=True,front=False):
                     names.clear()
                     f2d.reset()
                     f3d.reset()
+                    active_handed=None
+                    pending_handed=None
+                    pending_count=0
+                    ema_probs=None
+                    stable_name='No hand'
                 else:
-                    need_flip=(handed=='Left')
+                    # 左右手标签 2 帧防抖确认：过滤侧手/握拳单帧 handedness 跳变，真实换手时重置滤波器防镜像塌缩
+                    if active_handed is None:
+                        active_handed=handed
+                        pending_handed=None
+                        pending_count=0
+                    elif handed==active_handed:
+                        pending_handed=None
+                        pending_count=0
+                    else:
+                        if handed==pending_handed:
+                            pending_count+=1
+                        else:
+                            pending_handed=handed
+                            pending_count=1
+                        if pending_count>=2:
+                            active_handed=handed
+                            pending_handed=None
+                            pending_count=0
+                            f2d.reset()
+                            f3d.reset()
+                            ema_probs=None
+                    # 先对 2D 关键点滤波再计算 WiLoR 裁剪框，消除 2D 框高频抖动向 3D 推理传导
+                    if smooth:
+                        uv=f2d(uv,now)
+                    need_flip=(active_handed=='Left')
                     if gpu:
                         xy=uv[:,:2]*[frame.shape[1],frame.shape[0]]
                         center=(xy.min(0)+xy.max(0))/2
@@ -151,27 +204,37 @@ def run(src,gpu=False,bone_mm=None,views=5,ckpt=None,smooth=True,front=False):
                         p_canon=estimator.predict(cv2.flip(crop,1) if need_flip else crop,views=views)
                         if bone_mm is not None:
                             p_canon=calibrate(p_canon,bone_mm/1000)
-                        if clf is not None:
-                            gname,_=clf.predict(p_canon)
-                        else:
-                            gname=gesture(p)
                         p=p_canon.copy()
                         if need_flip:
                             p[:,0]*=-1
-                        names.append(gname)
-                    else:
-                        if clf is not None:
-                            p_canon=p.copy()
-                            if need_flip:
-                                p_canon[:,0]*=-1
-                            gname,_=clf.predict(p_canon)
-                        else:
-                            gname=gesture(p)
-                        names.append(gname)
+                    # 先对 3D 骨架做逐关节防抖滤波，再送入手势分类器，保证渲染与分类共享低噪骨架
                     if smooth:
-                        uv=f2d(uv,now)
                         p=f3d(p,now)
-                name=Counter(reversed(names)).most_common(1)[0][0] if names else 'No hand'
+                    p_canon=p.copy()
+                    if need_flip:
+                        p_canon[:,0]*=-1
+                    if clf is not None:
+                        probs=clf.predict_proba(p_canon)
+                        ema_probs=probs if ema_probs is None else 0.45*probs+0.55*ema_probs
+                        idx=int(np.argmax(ema_probs))
+                        conf=float(ema_probs[idx])
+                        top_name=clf.classes[idx]
+                        if top_name == 'Other':
+                            stable_name='Other'
+                        elif conf >= clf.min_conf:
+                            stable_name=top_name
+                        elif stable_name in clf.classes and stable_name != 'Other' and float(ema_probs[clf.classes.index(stable_name)]) >= exit_conf:
+                            pass
+                        else:
+                            stable_name='Other'
+                    else:
+                        names.append(gesture(p_canon))
+                if p is None:
+                    name='No hand'
+                elif clf is not None:
+                    name=stable_name
+                else:
+                    name=Counter(reversed(names)).most_common(1)[0][0] if names else 'No hand'
                 if auto:yaw+=.55*min(dt,.1)
                 fps=.88*fps+.12/dt
                 prev=now
@@ -200,15 +263,18 @@ def run(src,gpu=False,bone_mm=None,views=5,ckpt=None,smooth=True,front=False):
         cv2.destroyAllWindows()
 
 if __name__=='__main__':
+    tuned=ROOT/'weights'/'wilor_exp_a.ckpt'
     arg=argparse.ArgumentParser()
     arg.add_argument('--source',default='0')
     arg.add_argument('--gpu',action='store_true')
     arg.add_argument('--bone-mm',type=float)
-    arg.add_argument('--views',type=int,default=5)
+    arg.add_argument('--views',type=int,default=None)
     arg.add_argument('--ckpt',type=str,default=None)
     arg.add_argument('--no-smooth',action='store_true')
     arg.add_argument('--front',action='store_true')
     args=arg.parse_args()
     if args.bone_mm is not None and (not args.gpu or not 0<args.bone_mm<100):
         arg.error('Use --gpu and a measured middle MCP to PIP length in mm')
-    run(args.source,args.gpu,args.bone_mm,views=args.views,ckpt=args.ckpt,smooth=not args.no_smooth,front=args.front)
+    ckpt=args.ckpt if args.ckpt is not None else (str(tuned) if (args.gpu and tuned.exists()) else None)
+    views=args.views if args.views is not None else (1 if (args.gpu and ckpt is not None) else 5)
+    run(args.source,args.gpu,args.bone_mm,views=views,ckpt=ckpt,smooth=not args.no_smooth,front=args.front)

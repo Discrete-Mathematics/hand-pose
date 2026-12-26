@@ -3,121 +3,138 @@
     {
       "epoch": 1,
       "total": 80,
-      "train_loss": 0.3601,
-      "val_acc": 0.953,
-      "best_acc": 0.953
+      "train_loss": 0.3549,
+      "val_acc": 0.9747,
+      "best_acc": 0.9782,
+      "val_macro_acc": 0.9782
     },
     {
       "epoch": 5,
       "total": 80,
-      "train_loss": 0.3089,
-      "val_acc": 0.9544,
-      "best_acc": 0.96
+      "train_loss": 0.2282,
+      "val_acc": 0.9811,
+      "best_acc": 0.9833,
+      "val_macro_acc": 0.9824
     },
     {
       "epoch": 10,
       "total": 80,
-      "train_loss": 0.302,
-      "val_acc": 0.9537,
-      "best_acc": 0.96
+      "train_loss": 0.2194,
+      "val_acc": 0.9821,
+      "best_acc": 0.9843,
+      "val_macro_acc": 0.9829
     },
     {
       "epoch": 15,
       "total": 80,
-      "train_loss": 0.3003,
-      "val_acc": 0.9523,
-      "best_acc": 0.96
+      "train_loss": 0.2141,
+      "val_acc": 0.9846,
+      "best_acc": 0.9857,
+      "val_macro_acc": 0.9852
     },
     {
       "epoch": 20,
       "total": 80,
-      "train_loss": 0.2984,
-      "val_acc": 0.953,
-      "best_acc": 0.96
+      "train_loss": 0.2077,
+      "val_acc": 0.9851,
+      "best_acc": 0.9859,
+      "val_macro_acc": 0.9854
     },
     {
       "epoch": 25,
       "total": 80,
-      "train_loss": 0.2971,
-      "val_acc": 0.9565,
-      "best_acc": 0.96
+      "train_loss": 0.207,
+      "val_acc": 0.9846,
+      "best_acc": 0.9859,
+      "val_macro_acc": 0.9857
     },
     {
       "epoch": 30,
       "total": 80,
-      "train_loss": 0.2963,
-      "val_acc": 0.9537,
-      "best_acc": 0.96
+      "train_loss": 0.2044,
+      "val_acc": 0.9856,
+      "best_acc": 0.987,
+      "val_macro_acc": 0.9865
     },
     {
       "epoch": 35,
       "total": 80,
-      "train_loss": 0.2923,
-      "val_acc": 0.9495,
-      "best_acc": 0.96
+      "train_loss": 0.2036,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9867
     },
     {
       "epoch": 40,
       "total": 80,
-      "train_loss": 0.2894,
-      "val_acc": 0.9551,
-      "best_acc": 0.96
+      "train_loss": 0.1966,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.987
     },
     {
       "epoch": 45,
       "total": 80,
-      "train_loss": 0.2892,
-      "val_acc": 0.9481,
-      "best_acc": 0.96
+      "train_loss": 0.1947,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9867
     },
     {
       "epoch": 50,
       "total": 80,
-      "train_loss": 0.2858,
-      "val_acc": 0.953,
-      "best_acc": 0.96
+      "train_loss": 0.1924,
+      "val_acc": 0.9856,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9863
     },
     {
       "epoch": 55,
       "total": 80,
-      "train_loss": 0.2861,
-      "val_acc": 0.9558,
-      "best_acc": 0.96
+      "train_loss": 0.1902,
+      "val_acc": 0.9866,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.987
     },
     {
       "epoch": 60,
       "total": 80,
-      "train_loss": 0.2843,
-      "val_acc": 0.953,
-      "best_acc": 0.96
+      "train_loss": 0.1891,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9868
     },
     {
       "epoch": 65,
       "total": 80,
-      "train_loss": 0.2838,
-      "val_acc": 0.9537,
-      "best_acc": 0.96
+      "train_loss": 0.1866,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9868
     },
     {
       "epoch": 70,
       "total": 80,
-      "train_loss": 0.2843,
-      "val_acc": 0.9544,
-      "best_acc": 0.96
+      "train_loss": 0.1878,
+      "val_acc": 0.9876,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.988
     },
     {
       "epoch": 75,
       "total": 80,
-      "train_loss": 0.2831,
-      "val_acc": 0.9544,
-      "best_acc": 0.96
+      "train_loss": 0.186,
+      "val_acc": 0.9861,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9868
     },
     {
       "epoch": 80,
       "total": 80,
-      "train_loss": 0.2819,
-      "val_acc": 0.9544,
-      "best_acc": 0.96
+      "train_loss": 0.1848,
+      "val_acc": 0.9866,
+      "best_acc": 0.9881,
+      "val_macro_acc": 0.9872
     }
   ],
   "wilor_runs": {

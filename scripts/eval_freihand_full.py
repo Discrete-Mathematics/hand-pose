@@ -80,6 +80,7 @@ def main() -> None:
     pa_frame_mm = []
     all_joint_errs = []
     frame_3_mm = None
+    gpu_ms_list = []
 
     t0 = time.monotonic()
     for idx, f in enumerate(files):
@@ -87,7 +88,13 @@ def main() -> None:
         if img is None:
             raise ValueError(f)
         img_id = int(f.stem)
+        ev_start = torch.cuda.Event(enable_timing=True)
+        ev_end = torch.cuda.Event(enable_timing=True)
+        ev_start.record()
         pred = model.predict(img, views=args.views)
+        ev_end.record()
+        torch.cuda.synchronize()
+        gpu_ms_list.append(ev_start.elapsed_time(ev_end))
         gt = gt_all[img_id]
 
         j_err = np.linalg.norm(pred - gt, axis=-1) * 1000.0
@@ -104,6 +111,8 @@ def main() -> None:
     torch.cuda.synchronize()
     elapsed = time.monotonic() - t0
     fps = len(files) / max(elapsed, 1e-6)
+    gpu_infer_ms = float(np.mean(gpu_ms_list))
+    gpu_fps = 1000.0 / max(gpu_infer_ms, 1e-6)
 
     arr = np.array(per_frame_mm)
     joints_arr = np.concatenate(all_joint_errs)
@@ -119,6 +128,8 @@ def main() -> None:
         'frame_3_mm': frame_3_mm,
         'elapsed_sec': round(elapsed, 2),
         'fps': round(fps, 2),
+        'gpu_infer_ms': round(gpu_infer_ms, 3),
+        'gpu_fps': round(gpu_fps, 2),
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

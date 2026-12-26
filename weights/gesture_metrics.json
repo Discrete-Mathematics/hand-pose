@@ -1,59 +1,167 @@
 {
+  "version": "v3",
   "classes": [
     "OK",
     "Rock",
     "Paper",
-    "Scissors"
+    "Scissors",
+    "Other"
   ],
-  "train_samples": 10218,
-  "val_samples": 1426,
-  "test_samples": 1328,
-  "first_loss": 0.3601,
-  "last_loss": 0.2819,
-  "best_val_acc": 0.96,
-  "test_acc": 0.9292,
+  "train_samples": 14474,
+  "val_samples": 2012,
+  "test_samples": 1758,
+  "label_smoothing": 0.03,
+  "first_loss": 0.3549,
+  "last_loss": 0.1848,
+  "best_val_acc": 0.9876,
+  "best_val_macro_acc": 0.9881,
+  "test_acc": 0.9784,
+  "test_macro_acc": 0.9794,
   "per_class_acc": {
-    "OK": 0.9688,
-    "Rock": 0.9344,
-    "Paper": 0.9235,
-    "Scissors": 0.8861
+    "OK": 0.9857,
+    "Rock": 0.9843,
+    "Paper": 0.9883,
+    "Scissors": 0.9778,
+    "Other": 0.9606
   },
   "per_source_acc": {
     "mediapipe": {
-      "test_samples": 664,
-      "test_acc": 0.9277
+      "test_samples": 879,
+      "test_acc": 0.9704,
+      "test_macro_acc": 0.9714,
+      "per_class_acc": {
+        "OK": 0.9829,
+        "Rock": 0.9686,
+        "Paper": 0.9883,
+        "Scissors": 0.9684,
+        "Other": 0.9491
+      },
+      "confusion_matrix": [
+        [
+          172,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          154,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          169,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          153,
+          3
+        ],
+        [
+          1,
+          5,
+          1,
+          4,
+          205
+        ]
+      ]
     },
-    "wilor_5v": {
-      "test_samples": 664,
-      "test_acc": 0.9307
+    "wilor_exp_a_1v": {
+      "test_samples": 879,
+      "test_acc": 0.9863,
+      "test_macro_acc": 0.9873,
+      "per_class_acc": {
+        "OK": 0.9886,
+        "Rock": 1.0,
+        "Paper": 0.9883,
+        "Scissors": 0.9873,
+        "Other": 0.9722
+      },
+      "confusion_matrix": [
+        [
+          173,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          159,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          169,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          156,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1,
+          210
+        ]
+      ]
     }
   },
   "confusion_matrix": [
     [
-      341,
-      4,
-      7,
-      0
-    ],
-    [
-      20,
-      299,
+      345,
       1,
-      0
-    ],
-    [
-      17,
-      6,
-      314,
+      1,
+      0,
       3
     ],
     [
-      23,
+      0,
+      313,
+      0,
+      0,
+      5
+    ],
+    [
+      0,
+      0,
+      338,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      309,
+      4
+    ],
+    [
+      2,
       8,
+      2,
       5,
-      280
+      415
     ]
   ],
-  "onnx_exported": true,
-  "numpy_max_diff": 2.384185791015625e-07
+  "onnx_exported": false,
+  "numpy_max_diff": 2.384185791015625e-07,
+  "so3_max_diff": 7.152557373046875e-07
 }

@@ -1,0 +1,206 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.7.1+cu128",
+  "seed": 42,
+  "subset_count": 400,
+  "pure_gpu_timing": {
+    "baseline_1v": {
+      "views": 1,
+      "num_images": 200,
+      "warmup": 30,
+      "repeats": 3,
+      "gpu_ms_median": 23.081,
+      "gpu_fps_median": 43.33,
+      "gpu_fps_std": 10.96,
+      "per_repeat_fps": [
+        45.48,
+        21.24,
+        43.33
+      ]
+    },
+    "exp_a_1v": {
+      "views": 1,
+      "num_images": 200,
+      "warmup": 30,
+      "repeats": 3,
+      "gpu_ms_median": 26.282,
+      "gpu_fps_median": 38.05,
+      "gpu_fps_std": 1.24,
+      "per_repeat_fps": [
+        37.12,
+        38.05,
+        40.08
+      ]
+    },
+    "baseline_5v": {
+      "views": 5,
+      "num_images": 200,
+      "warmup": 30,
+      "repeats": 3,
+      "gpu_ms_median": 131.202,
+      "gpu_fps_median": 7.62,
+      "gpu_fps_std": 0.26,
+      "per_repeat_fps": [
+        7.86,
+        7.23,
+        7.62
+      ]
+    }
+  },
+  "robustness_stress_test": {
+    "baseline_1v": {
+      "clean": {
+        "count": 400,
+        "mpjpe_mm": 10.8266,
+        "pa_mpjpe_mm": 5.3557,
+        "p95_mm": 18.4634,
+        "pck_20mm": 0.9076,
+        "frame_3_mm": 14.537,
+        "gpu_ms": 67.319,
+        "gpu_fps": 14.85
+      },
+      "shift_scale_black": {
+        "count": 400,
+        "mpjpe_mm": 11.2657,
+        "pa_mpjpe_mm": 5.5475,
+        "p95_mm": 19.651,
+        "pck_20mm": 0.892,
+        "frame_3_mm": 14.673,
+        "gpu_ms": 47.726,
+        "gpu_fps": 20.95
+      },
+      "rotate_20": {
+        "count": 400,
+        "mpjpe_mm": 11.0169,
+        "pa_mpjpe_mm": 5.357,
+        "p95_mm": 18.5299,
+        "pck_20mm": 0.9018,
+        "frame_3_mm": 15.61,
+        "gpu_ms": 50.492,
+        "gpu_fps": 19.81
+      },
+      "blur_brightness": {
+        "count": 400,
+        "mpjpe_mm": 11.9236,
+        "pa_mpjpe_mm": 5.8259,
+        "p95_mm": 19.9497,
+        "pck_20mm": 0.8774,
+        "frame_3_mm": 16.643,
+        "gpu_ms": 59.222,
+        "gpu_fps": 16.89
+      },
+      "combined_webcam": {
+        "count": 400,
+        "mpjpe_mm": 11.2706,
+        "pa_mpjpe_mm": 5.4718,
+        "p95_mm": 19.425,
+        "pck_20mm": 0.8937,
+        "frame_3_mm": 15.439,
+        "gpu_ms": 49.777,
+        "gpu_fps": 20.09
+      }
+    },
+    "exp_a_1v": {
+      "clean": {
+        "count": 400,
+        "mpjpe_mm": 10.4234,
+        "pa_mpjpe_mm": 5.1429,
+        "p95_mm": 17.8108,
+        "pck_20mm": 0.9145,
+        "frame_3_mm": 15.659,
+        "gpu_ms": 25.806,
+        "gpu_fps": 38.75
+      },
+      "shift_scale_black": {
+        "count": 400,
+        "mpjpe_mm": 11.1339,
+        "pa_mpjpe_mm": 5.3639,
+        "p95_mm": 19.626,
+        "pck_20mm": 0.8882,
+        "frame_3_mm": 15.771,
+        "gpu_ms": 26.095,
+        "gpu_fps": 38.32
+      },
+      "rotate_20": {
+        "count": 400,
+        "mpjpe_mm": 10.95,
+        "pa_mpjpe_mm": 5.1554,
+        "p95_mm": 18.5868,
+        "pck_20mm": 0.9027,
+        "frame_3_mm": 17.161,
+        "gpu_ms": 26.314,
+        "gpu_fps": 38.0
+      },
+      "blur_brightness": {
+        "count": 400,
+        "mpjpe_mm": 11.4517,
+        "pa_mpjpe_mm": 5.5204,
+        "p95_mm": 19.4843,
+        "pck_20mm": 0.8893,
+        "frame_3_mm": 16.039,
+        "gpu_ms": 26.968,
+        "gpu_fps": 37.08
+      },
+      "combined_webcam": {
+        "count": 400,
+        "mpjpe_mm": 11.2198,
+        "pa_mpjpe_mm": 5.2956,
+        "p95_mm": 18.7182,
+        "pck_20mm": 0.8887,
+        "frame_3_mm": 16.93,
+        "gpu_ms": 25.247,
+        "gpu_fps": 39.61
+      }
+    },
+    "exp_a_minus_baseline": {
+      "clean": {
+        "mpjpe_delta_mm": -0.4032,
+        "pa_mpjpe_delta_mm": -0.2128,
+        "p95_delta_mm": -0.6526
+      },
+      "shift_scale_black": {
+        "mpjpe_delta_mm": -0.1318,
+        "pa_mpjpe_delta_mm": -0.1836,
+        "p95_delta_mm": -0.025
+      },
+      "rotate_20": {
+        "mpjpe_delta_mm": -0.0669,
+        "pa_mpjpe_delta_mm": -0.2016,
+        "p95_delta_mm": 0.0569
+      },
+      "blur_brightness": {
+        "mpjpe_delta_mm": -0.4719,
+        "pa_mpjpe_delta_mm": -0.3055,
+        "p95_delta_mm": -0.4654
+      },
+      "combined_webcam": {
+        "mpjpe_delta_mm": -0.0508,
+        "pa_mpjpe_delta_mm": -0.1762,
+        "p95_delta_mm": -0.7068
+      }
+    }
+  },
+  "tta_diagnostic": {
+    "baseline_3v_small_angle": {
+      "count": 400,
+      "mpjpe_mm": 10.6708,
+      "pa_mpjpe_mm": 5.2571,
+      "p95_mm": 18.5707,
+      "pck_20mm": 0.9111,
+      "frame_3_mm": 13.62,
+      "gpu_ms": 96.127,
+      "gpu_fps": 10.4
+    },
+    "baseline_5v_72deg": {
+      "count": 400,
+      "mpjpe_mm": 10.802,
+      "pa_mpjpe_mm": 5.3218,
+      "p95_mm": 18.5949,
+      "pck_20mm": 0.9063,
+      "frame_3_mm": 61.684,
+      "gpu_ms": 103.533,
+      "gpu_fps": 9.66
+    }
+  },
+  "total_elapsed_sec": 376.82
+}
